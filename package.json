@@ -25,7 +25,7 @@
 	"homepage": "https://github.com/CEbbinghaus/MicroSDeck#readme",
 	"devDependencies": {
 		"@decky/rollup": "^1.0.2",
-		"@decky/ui": "^4.11.0",
+		"@decky/ui": "^5.0.2",
 		"@rollup/plugin-commonjs": "^21.1.0",
 		"@rollup/plugin-json": "^4.1.0",
 		"@rollup/plugin-node-resolve": "^13.3.0",
@@ -37,7 +37,7 @@
 		"@types/react-dom": "19.1.1",
 		"@types/webpack": "^5.28.5",
 		"merge-anything": "^6.0.6",
-		"rollup": "^4.53.2",
+		"rollup": "4.59.0",
 		"rollup-plugin-codegen": "^1.0.0",
 		"rollup-plugin-external-globals": "^0.11.0",
 		"rollup-plugin-import-assets": "^1.1.1",
