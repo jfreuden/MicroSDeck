@@ -34,12 +34,30 @@ export default function LibraryModal({ appId: gameId }: { appId: string }): Reac
 		const element = (ref.current as unknown as HTMLElement);
 		const doc = element.getRootNode() as Document;
 
-		const module = findModule(
+		var module = findModule(
 			(mod) => typeof mod === 'object' && mod?.Header && mod?.AppDetailsOverviewPanel
 		);
 
+		if (!module) {
+			logger.Warn("Unable to find module with Header and AppDetailsOverviewPanel");
+
+			module = findModule(
+				(mod) => typeof mod === 'object' && mod?.appDetailsClasses?.Header && mod?.appDetailsClasses?.AppDetailsOverviewPanel
+			);
+
+			if (!module) {
+				logger.Error("Fallback didn't work. Bailing!")
+				return;
+			}
+		}
+
 		const className = module.Header;
 		logger.Debug("Found Header Class under {className}", {className});
+
+		if (!className) {
+			logger.Warn("Unable to find Header Class");
+			return;
+		}
 
 		const imageWindow = doc.querySelector(`[class^='${className}']`);
 
